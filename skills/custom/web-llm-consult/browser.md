@@ -9,7 +9,7 @@ ask the user. Never type credentials.
 | Capability | Why |
 |---|---|
 | Open and switch tabs, navigate | One tab per site |
-| **Real-click** an element | Both sites open menus only on trusted input; a JS `.click()` on the trigger does nothing |
+| **Real-click** an element | Both sites' menus ignore a JS `.click()` from some tools (Claude in Chrome); a real click works everywhere |
 | **Press** a key | Effort slider, `Escape` |
 | **Run** JavaScript in the page and get a return value | Paste prompts, check state, read answers |
 | Act on the user's signed-in profile | No login inside the agent |
@@ -21,23 +21,63 @@ If your tool lacks any of these, use the [relay channel](relay.md).
 The site files use the verbs **navigate**, **real-click**, **press**, and
 **run**.
 
-| Verb | Claude in Chrome (tested) | Chrome DevTools MCP (untested) | Playwright MCP (untested) |
+| Verb | Claude in Chrome (tested) | Playwright MCP (tested) | Chrome DevTools MCP (untested) |
 |---|---|---|---|
-| Tabs | `tabs_context_mcp` (`createIfEmpty: true`), `tabs_create_mcp`, `tabs_close_mcp` | `list_pages`, `new_page`, `select_page`, `close_page` | `browser_tabs` (`list`, `new`, `select`, `close`) |
-| navigate | `navigate` | `navigate_page` | `browser_navigate` |
-| real-click | `find` (describe the element) → `computer` `left_click` with its `ref` | `take_snapshot` → `click` with its `uid` | `browser_snapshot` → `browser_click` with its ref |
-| press | `computer` `key` | `press_key` | `browser_press_key` |
-| run | `javascript_tool` | `evaluate_script` | `browser_evaluate` |
+| Tabs | `tabs_context_mcp` (`createIfEmpty: true`), `tabs_create_mcp`, `tabs_close_mcp` | `browser_tabs` (`list`, `new` with `url`, `select`, `close` with `index`) | `list_pages`, `new_page`, `select_page`, `close_page` |
+| navigate | `navigate` | `browser_navigate` | `navigate_page` |
+| real-click | `find` (describe the element) → `computer` `left_click` with its `ref` | `browser_find` with an exact `regex` such as `/button "Send message"/` → `browser_click` with its ref as `target` | `take_snapshot` → `click` with its `uid` |
+| press | `computer` `key` | `browser_press_key` | `press_key` |
+| run | `javascript_tool` | `browser_evaluate` (`function`) | `evaluate_script` |
 
 **Running the snippets.** They are written REPL-style: top-level `await`, and
 the last expression is the result. Claude in Chrome's `javascript_tool` runs
-them as they are. Tools that take a function (`evaluate_script`,
-`browser_evaluate`) need them wrapped: `async () => { …snippet…; return <last
+them as they are. Tools that take a function (`browser_evaluate`,
+`evaluate_script`) need them wrapped: `async () => { …snippet…; return <last
 expression>; }`.
 
 **Element refs go stale** when the page re-renders, for example right after
 navigation. Take the snapshot or `find` just before you click, not before you
 navigate.
+
+## Tool limits
+
+The site files' wait loops and slice reads are sized for the strictest tool.
+Use the limits for your tool.
+
+**Claude in Chrome** (tested 29 November 2026)
+
+- `javascript_tool` times out at 45 s, so the wait loops give up at 35 s; call
+  them again while the model works.
+- Results over about 900 characters are truncated. Store the answer in a
+  `window.__` variable, return its length, then read 800-character slices.
+- A slice full of `=` signs can come back as
+  `[BLOCKED: Cookie/query string data]`; re-read it with
+  `.replace(/=/g, '＝')` (a full-width equals sign).
+- A JS `.click()` doesn't open either site's menus. Real-click the trigger.
+
+**Playwright MCP** (`--extension`, tested 29 November 2026 with
+`@playwright/mcp` 0.0.86)
+
+- No short time limit: a 150 s `browser_evaluate` call finished. Raise the
+  wait loops' 35 s cap to about 240 s, so one call usually covers the whole
+  answer.
+- A 5,000-character result came back whole, and `=`-heavy text wasn't
+  filtered. Read the answer in one call; slice only very long ones.
+- `window.__` variables persist between calls.
+- A JS `.click()` opens both sites' menus (the ChatGPT model popover, the
+  Gemini mode picker), as does `browser_click`. The site files' real-click
+  steps still work as written.
+- Each result repeats the code you ran, so a long paste snippet costs its
+  length twice. Keep other snippets short.
+- Snapshots and console logs are saved as files in `.playwright-mcp/` in the
+  working directory. Delete that folder when you're done, so it isn't
+  committed.
+- `browser_find` returns every match with its ancestors; a loose pattern such
+  as `/Chat/` also matches sidebar chat titles and returns pages of output.
+  Anchor it to the role and accessible name.
+- On the first connection, the extension opens a page in Chrome where the
+  user picks which tabs the agent may control. Ask the user to approve it;
+  never approve it yourself.
 
 ## Setting it up
 
@@ -59,23 +99,31 @@ profile, so don't suggest it for this. Use the consent-based options above.
 Any of them gives the agent the user's logged-in sessions: say so when you
 suggest one.
 
+**Playwright MCP says "Playwright Extension not found" although it is
+installed:** on macOS, the agent app may not be allowed to read Chrome's
+profile folder, and the server finds the extension by reading it. Ask the
+user to add this to the server's environment and restart the server:
+
+```text
+PLAYWRIGHT_MCP_EXECUTABLE_PATH=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+```
+
+With it set, the connect page opens in the Chrome profile used last, so the
+signed-in profile should be the last Chrome window they focused.
+
 ## Rules
 
 1. Open one tab per site. With Claude in Chrome, the empty tab from
-   `tabs_context_mcp` is your first tab.
+   `tabs_context_mcp` is your first tab; with Playwright MCP, the tab it
+   connected to.
 2. **Note the current model and setting label** before you change anything,
    and restore it when you're done. The setting sticks across new chats.
 3. Select the role's model and setting, then **read the label back**.
 4. **Paste, don't type, multi-line prompts.** A typed newline sends half the
    prompt. Use the site file's paste snippet and compare the inserted length.
-5. **Keep each run call short.** Claude in Chrome's `javascript_tool` times
-   out at 45 s, so the wait loops give up at 35 s; call them again while the
-   model works. Check your tool's limit if it's a different one.
-6. **Read long answers in slices.** Claude in Chrome truncates results over
-   about 900 characters. Store the answer in a `window.__` variable, return
-   its length, then read 800-character slices. A slice full of `=` signs can
-   come back as `[BLOCKED: Cookie/query string data]`; re-read it with
-   `.replace(/=/g, '＝')` (a full-width equals sign).
+5. **Keep each run call within your tool's time limit** (see Tool limits);
+   call a wait loop again while the model works.
+6. **Read long answers within your tool's output limit** (see Tool limits).
 7. **Filter for visible elements** (`offsetParent`). Both sites keep hidden
    copies of menus, sliders, status lines, and buttons.
 8. The UI may be in Polish or another language. The site files match

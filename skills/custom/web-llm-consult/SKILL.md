@@ -37,9 +37,9 @@ refer to roles.
 | Role | Site, mode | Model and setting | Typical time |
 |---|---|---|---|
 | **Lead consultant** | gemini.google.com | 4 Neon, thinking level High ("Rozszerzony" in the Polish UI) | 40 s – 3 min |
-| **Second opinion** | chatgpt.com, **Work** mode | GPT-6.2 Astra, Extra High | 15 s – 2 min |
-| **Fast researcher** | chatgpt.com, **Work** mode | GPT-6.2 Sol, High | 15 s – 1.5 min |
-| **Deep researcher** | chatgpt.com, **Work** mode | GPT-6.2 Astra, Extra High | 15 s – 2 min |
+| **Second opinion** | chatgpt.com, **Chat** mode (not Work) | Latest, Extra High | 15 s – 2 min |
+| **Fast researcher** | chatgpt.com, **Chat** mode (not Work) | Latest, High | 15 s – 1.5 min |
+| **Deep researcher** | chatgpt.com, **Chat** mode (not Work) | Latest, Extra High | 15 s – 2 min |
 
 Either provider can fill any role if one is unavailable. Say which one you
 used.
@@ -97,7 +97,7 @@ read the same web and share blind spots.
 | "Is this design good?" | Consult brief with a premortem contract ([consult.md](consult.md)) |
 | Asking "how do I fix my build?" with no context | Paste versions, the error, and the relevant config |
 | Relaying a plain fact lookup when you have a search tool | Search it yourself |
-| No Sol or Astra in ChatGPT's picker | Switch to **Work** mode |
-| Model switched, setting assumed | Switching models resets effort. Set it after picking the model |
+| ChatGPT left in **Work** mode | Switch to **Chat**. The roles use Chat mode's "Latest" model |
+| Model switched, setting assumed | Read the label back after every change. In Work mode, switching models resets effort |
 | Retrying a Gemini chat that ran out of searches | New chat |
 | Trusting the first answer for a version bump | Check it with `npm view` or the release page |

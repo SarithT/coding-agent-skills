@@ -1,94 +1,93 @@
 # Driving chatgpt.com
 
-Tested on the Work-mode UI (model menu with GPT-6.2 Sol / Astra and a 5-step
-effort slider). If a selector stops matching, fall back to locating the element
-by description in a page snapshot or screenshot, then update this file.
+Tested on the Chat-mode UI on 29 November 2026 (model popover with Latest /
+GPT-6.2 / GPT-6 radios and a 5-step effort slider). If a selector stops
+matching, fall back to locating the element by description in a page snapshot
+or screenshot, then update this file.
 
 The verbs **navigate**, **real-click**, **press**, and **run** (a JS snippet)
 map to your browser tool's commands in [browser.md](browser.md).
 
-## 1. Work mode
+## 1. Chat mode
 
-Sol and Astra are listed only in **Work** mode. Check the toggle:
+The roles use **Chat** mode, not Work. Check the toggle:
 
 ```js
 [...document.querySelectorAll('button[aria-pressed]')]
   .filter(b => b.offsetParent && ['Chat', 'Work'].includes(b.innerText.trim()))
   .map(b => b.innerText.trim() + ':' + b.getAttribute('aria-pressed'))
-// want ["Chat:false", "Work:true"]
+// want ["Chat:true", "Work:false"]
 ```
 
-If it says `Work:false`, **real-click** the "Work" toggle. Work mode usually sticks across chats, but not always,
-so check it every time.
+If it says `Chat:false`, **real-click** the "Chat" toggle. The mode sticks
+across new chats, so check it every time.
 
 Model names in the snippets below are examples. Use the names in the SKILL.md
 role table.
 
 ## 2. Model and effort
 
-First read the current label, and note it so you can restore it at the end:
+In Chat mode the model button shows only the effort, e.g. "High". The model
+is the checked radio inside its popover.
 
-```js
-[...document.querySelectorAll('button[aria-label="Select ChatGPT model"]')]
-  .filter(b => b.offsetParent).pop()
-  .innerText.split('\n').slice(0, 2)
-// e.g. ["GPT-6.2 Sol", "High"]
-```
-
-The button's hidden text goes on to list more effort names (None, Minimal, …,
-Ultra, Persistent). Only the first two lines matter.
-
-The popover opens only on a **real click**. A JS `.click()` on the button does
-nothing. In a conversation there are two "Select ChatGPT model" buttons; use the
-visible one in the reply composer.
-
-1. **Real-click** the visible "Select ChatGPT model" button.
-   It opens an **effort popover** ("Select effort"): the effort name, a
-   "GPT-6.2 Sol ›" row, and the slider. The page holds many `[role=menu]`
+1. **Real-click** the visible "Select ChatGPT model" button. In a
+   conversation there are two; use the visible one in the reply composer.
+   With some tools a JS `.click()` on it does nothing (see browser.md, Tool
+   limits). The popover holds the effort name, the slider, and the model
+   radios (Latest, GPT-6.2, GPT-6, …). The page holds many `[role=menu]`
    elements, so locate this popover through its visible slider.
-2. **Only if the model is wrong,** pick it. The model radios belong to the same
-   popover (behind the "GPT-6.2 Sol ›" row), and a JS click works even while
-   they're out of sight:
+2. Read the current model and effort, and note them so you can restore them
+   at the end:
+
+   ```js
+   const pop = [...document.querySelectorAll('[role=slider]')]
+     .find(s => s.offsetParent).closest('[role=menu]');
+   const s = pop.querySelector('[role=slider]');
+   s.focus();
+   ({ model: [...pop.querySelectorAll('[role=menuitemradio]')]
+       .filter(e => e.getAttribute('aria-checked') === 'true')
+       .map(e => e.innerText.trim().split('\n')[0]),
+      now: s.getAttribute('aria-valuenow'),
+      status: [...pop.querySelectorAll('[role=status]')].map(e => e.innerText).find(Boolean) })
+   // e.g. { model: ["Latest"], now: "2", status: "High, 3 of 5." }
+   ```
+
+3. **Only if the model is wrong,** pick it. A JS click on the radio works, the
+   popover stays open, and the effort is kept. Then run step 2 again to read
+   the result and focus the slider:
 
    ```js
    const pop = () => [...document.querySelectorAll('[role=slider]')]
      .find(s => s.offsetParent)?.closest('[role=menu]');
    [...pop().querySelectorAll('[role=menuitemradio]')]
-     .find(e => e.innerText.trim().startsWith('GPT-6.2 Astra'))   // or 'GPT-6.2 Sol'
+     .find(e => e.innerText.trim().startsWith('Latest'))
      .click();
    await new Promise(r => setTimeout(r, 600));
    !!pop()   // popover still open
    ```
 
-3. Focus the visible slider and read it:
-
-   ```js
-   const s = [...document.querySelectorAll('[role=slider]')].find(s => s.offsetParent);
-   s.focus();
-   ({ now: s.getAttribute('aria-valuenow'),
-      status: [...s.closest('[role=menu]').querySelectorAll('[role=status]')]
-        .map(e => e.innerText).find(Boolean) })
-   ```
-
-4. Switching models **resets effort** (to Light or Medium, depending on the
-   model). Move the focused slider by **pressing** `ArrowRight` /
-   `ArrowLeft`, one press per step:
+4. Move the focused slider by **pressing** `ArrowRight` / `ArrowLeft`, one
+   press per step. Press `(target - now)` times:
 
    | `aria-valuenow` | Effort |
    |---|---|
-   | 0 | Light |
-   | 1 | Medium |
    | 2 | High |
    | 3 | Extra High |
-   | 4 | Max |
+   | 4 | Pro (locked while it shows "Usage limit reached") |
 
-   Press `(target - now)` times. The visible status reads e.g.
+   Lower values are lighter levels. The visible status reads e.g.
    "Extra High, 4 of 5." after each press.
-5. **Press** `Escape` to close the popover, then read the label again
-   (first snippet above) to confirm, e.g. `["GPT-6.2 Astra", "Extra High"]`.
+5. **Press** `Escape` to close the popover, then read the label to confirm:
 
-When you're done, restore the label you noted, in a new chat
-(`https://chatgpt.com/`). Model and effort stick across chats.
+   ```js
+   [...document.querySelectorAll('button[aria-label="Select ChatGPT model"]')]
+     .filter(b => b.offsetParent).pop()
+     .innerText.split('\n').slice(0, 2)
+   // e.g. ["Extra High"]
+   ```
+
+When you're done, restore the model and effort you noted, in a new chat
+(`https://chatgpt.com/`). Mode, model and effort stick across chats.
 
 ## 3. Insert the prompt
 
@@ -135,7 +134,7 @@ while (!done() && Date.now() - t0 < 35000) await new Promise(r => setTimeout(r, 
 ```
 
 Repeat while `done` is false. Answers that read many sources take a minute or
-more, so expect several loops. The page also shows "Worked for Ns" above a
+more, so expect several loops. The page may also show "Worked for Ns" above a
 finished answer.
 
 ## 6. Read
@@ -158,5 +157,5 @@ text. Ignore them and use the links list.
 
 - A follow-up goes in the reply composer of the same conversation, and the
   model can be changed for it (steps 2–5 again).
-- A new chat: navigate to `https://chatgpt.com/`. Re-check Work mode and
-  the model label.
+- A new chat: navigate to `https://chatgpt.com/`. Re-check Chat mode, the
+  model and the effort.

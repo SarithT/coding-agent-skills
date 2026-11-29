@@ -34,8 +34,8 @@ The mode button's `aria-label` states the current setting, so read it first:
 
 To change it:
 
-1. **Real-click** the "Open mode picker" button. The menu needs a real click
-   to open.
+1. **Real-click** the "Open mode picker" button. With some tools a JS
+   `.click()` on it does nothing (see browser.md, Tool limits).
 2. While it's open, every option is in the DOM, including the thinking-level
    submenu, and a JS click selects it. The menu closes after each pick, so
    reopen it (step 1) before the second one.
