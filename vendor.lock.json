@@ -62,6 +62,14 @@
       "skills": {
         "modern-web-guidance": "skills/modern-web-guidance"
       }
+    },
+    "microsoft-playwright-cli": {
+      "repo": "microsoft/playwright-cli",
+      "ref": "main",
+      "sha": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+      "skills": {
+        "playwright-cli": "skills/playwright-cli"
+      }
     }
   }
 }

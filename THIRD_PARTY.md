@@ -26,3 +26,4 @@ Each skill in `skills/vendor/` keeps its upstream license file.
 | `code-simplification` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-simplification) | `e997ac5` | MIT |
 | `context7-cli` | [upstash/context7](https://github.com/upstash/context7/tree/4c98769fea0403bf5f22865320b0783e8cae1fd5/skills/context7-cli) | `4c98769` | MIT |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/2b4aa13a72dd47cd135b06ce5abfccd92e19b24f/skills/modern-web-guidance) | `2b4aa13` | Apache-2.0 |
+| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli) | `dc5f4d5` | Apache-2.0 |
