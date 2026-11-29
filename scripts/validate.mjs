@@ -10,11 +10,12 @@
 //
 // With --cli, also runs the pinned skills CLI (`skills add . --list`) and fails unless it
 // discovers exactly the skills found here. Requires `npm ci` first.
+//
+// Before anything else, fails if node_modules does not match package-lock.json.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parse as parseYaml } from 'yaml';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SKILLS_DIR = path.join(ROOT, 'skills');
@@ -23,6 +24,25 @@ const CLI_SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '__pycac
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LICENSE_RE = /^(LICENSE|LICENCE|COPYING)([-._].+)?$/i;
 const FRONTMATTER_RE = /^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n?/; // same as the skills CLI
+
+// Installed version of every package in package-lock.json, compared with the locked one.
+function lockDrift() {
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
+  const pkgs = Object.entries(lock.packages ?? {}).filter(([k, e]) => k.startsWith('node_modules/') && !e.link);
+  if (!pkgs.length) return [`package-lock.json (lockfileVersion ${lock.lockfileVersion}) has no "packages" entries this script understands`];
+  return pkgs.flatMap(([key, { version }]) => {
+    const pj = path.join(ROOT, key, 'package.json');
+    const installed = fs.existsSync(pj) ? JSON.parse(fs.readFileSync(pj, 'utf8')).version : 'missing';
+    return installed === version ? [] : [`${key.slice('node_modules/'.length)}: installed ${installed}, locked ${version}`];
+  });
+}
+
+const drift = lockDrift();
+if (drift.length) {
+  console.error('node_modules does not match package-lock.json:\n  ' + drift.join('\n  ') + '\nRun `npm ci --ignore-scripts`.');
+  process.exit(1);
+}
+const { parse: parseYaml } = await import('yaml'); // after the check, so a missing yaml gets the message above
 
 // A directory holding SKILL.md is a skill; anything nested under it belongs to that skill.
 function findSkills(dir, depth = 0, out = []) {
