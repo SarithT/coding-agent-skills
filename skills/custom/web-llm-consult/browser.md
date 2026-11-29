@@ -21,19 +21,22 @@ If your tool lacks any of these, use the [relay channel](relay.md).
 The site files use the verbs **navigate**, **real-click**, **press**, and
 **run**.
 
-| Verb | Claude in Chrome (tested) | Playwright MCP (tested) | Chrome DevTools MCP (untested) |
-|---|---|---|---|
-| Tabs | `tabs_context_mcp` (`createIfEmpty: true`), `tabs_create_mcp`, `tabs_close_mcp` | `browser_tabs` (`list`, `new` with `url`, `select`, `close` with `index`) | `list_pages`, `new_page`, `select_page`, `close_page` |
-| navigate | `navigate` | `browser_navigate` | `navigate_page` |
-| real-click | `find` (describe the element) → `computer` `left_click` with its `ref` | `browser_find` with an exact `regex` such as `/button "Send message"/` → `browser_click` with its ref as `target` | `take_snapshot` → `click` with its `uid` |
-| press | `computer` `key` | `browser_press_key` | `press_key` |
-| run | `javascript_tool` | `browser_evaluate` (`function`) | `evaluate_script` |
+| Verb | Claude in Chrome (tested) | Playwright MCP (tested) | playwright-cli (tested) | Chrome DevTools MCP (untested) |
+|---|---|---|---|---|
+| Tabs | `tabs_context_mcp` (`createIfEmpty: true`), `tabs_create_mcp`, `tabs_close_mcp` | `browser_tabs` (`list`, `new` with `url`, `select`, `close` with `index`) | `attach --extension=chrome --session=<name>` once, then `tab-new <url>`, `tab-list`, `tab-select <n>`, `tab-close <n>`, `detach` | `list_pages`, `new_page`, `select_page`, `close_page` |
+| navigate | `navigate` | `browser_navigate` | `goto <url>` | `navigate_page` |
+| real-click | `find` (describe the element) → `computer` `left_click` with its `ref` | `browser_find` with an exact `regex` such as `/button "Send message"/` → `browser_click` with its ref as `target` | `find --regex 'button "Send message"'` → `click <ref>` | `take_snapshot` → `click` with its `uid` |
+| press | `computer` `key` | `browser_press_key` | `press <key>` | `press_key` |
+| run | `javascript_tool` | `browser_evaluate` (`function`) | `--raw eval "<function>"` | `evaluate_script` |
+
+Every playwright-cli command after `attach` names the session:
+`playwright-cli -s=<name> <command>`.
 
 **Running the snippets.** They are written REPL-style: top-level `await`, and
 the last expression is the result. Claude in Chrome's `javascript_tool` runs
 them as they are. Tools that take a function (`browser_evaluate`,
-`evaluate_script`) need them wrapped: `async () => { …snippet…; return <last
-expression>; }`.
+`playwright-cli eval`, `evaluate_script`) need them wrapped: `async () => {
+…snippet…; return <last expression>; }`.
 
 **Element refs go stale** when the page re-renders, for example right after
 navigation. Take the snapshot or `find` just before you click, not before you
@@ -79,6 +82,27 @@ Use the limits for your tool.
   user picks which tabs the agent may control. Ask the user to approve it;
   never approve it yourself.
 
+**playwright-cli** (`attach --extension`, tested 29 November 2026 with
+`@playwright/cli` 0.1.25)
+
+- Same engine and extension as Playwright MCP, so the same limits: a 150 s
+  `eval` finished, a 5,000-character result came back whole with no `=`
+  filtering, `window.__` variables persist, and a JS `.click()` opens both
+  sites' menus.
+- `attach` blocks until the user approves the connect page (the session name
+  is the tab group's title). Run it in the background and tell the user.
+- Pass `--raw` to get only the return value, without page status and the
+  repeated code. A research round took 6 calls: attach, `tab-new`, mode
+  check, model check, paste and send, wait and read.
+- Long snippets are hard to quote in the shell. Save each in a file and pass
+  it as `eval "$(cat snippet.js)"`.
+- Set `PLAYWRIGHT_MCP_OUTPUT_DIR` to a folder outside the repo, or snapshots
+  and logs land in the working directory, as with the MCP.
+- In a sandboxed shell, run its commands with the sandbox off: they launch
+  Chrome and connect to the extension.
+- `detach --close-tabs` also closes the tabs the user picked. Close the tabs
+  you opened with `tab-close <n>`, then `detach`.
+
 ## Setting it up
 
 Verified against each product's docs on 29 November 2026. These steps change
@@ -90,19 +114,21 @@ than doing them yourself.
 | **Claude Code** | Claude in Chrome extension; start with `claude --chrome` or enable it with `/chrome`. Shares the browser's login state. |
 | **Gemini CLI** | Built-in `browser_agent` (Chrome 144+): set `agents.overrides.browser_agent.enabled: true` and `agents.browser.sessionMode: "existing"`, and enable remote debugging at `chrome://inspect/#remote-debugging`. |
 | **GitHub Copilot** (CLI, VS Code, JetBrains) | Browser use (public preview) with the GitHub Copilot Chrome extension; in the CLI run `/plugin` and enable browser use. Whether it uses the existing profile isn't documented. |
-| **Codex** | The ChatGPT desktop app can act in the user's Chrome (`@Chrome` in a Work or Codex chat, with the ChatGPT extension). The docs don't say the CLI or IDE extension can; use an MCP server below. |
-| **Cursor** | Its built-in browser keeps its own cookies per workspace, so it isn't signed in. Use an MCP server below. |
+| **Codex** | The ChatGPT desktop app can act in the user's Chrome (`@Chrome` in a Work or Codex chat, with the ChatGPT extension). The docs don't say the CLI or IDE extension can; use an MCP server or playwright-cli below. |
+| **Cursor** | Its built-in browser keeps its own cookies per workspace, so it isn't signed in. Use an MCP server or playwright-cli below. |
 | **Any MCP client** | **Chrome DevTools MCP:** enable remote debugging at `chrome://inspect/#remote-debugging` (Chrome 144+), run `chrome-devtools-mcp@latest --autoConnect`, and approve Chrome's prompt. **Playwright MCP:** install the Playwright Extension in the signed-in profile and run `@playwright/mcp@latest --extension`. |
+| **Any agent with a shell** | **playwright-cli:** install the Playwright Extension in the signed-in profile and `npm install -g @playwright/cli` (or run it with `npx @playwright/cli`). Then `playwright-cli attach --extension=chrome --session=<name>`. |
 
 Since Chrome 136, `--remote-debugging-port` no longer works on the default
 profile, so don't suggest it for this. Use the consent-based options above.
 Any of them gives the agent the user's logged-in sessions: say so when you
 suggest one.
 
-**Playwright MCP says "Playwright Extension not found" although it is
-installed:** on macOS, the agent app may not be allowed to read Chrome's
+**Playwright MCP or playwright-cli says "Playwright Extension not found"
+although it is installed:** on macOS, the agent app may not be allowed to read Chrome's
 profile folder, and the server finds the extension by reading it. Ask the
-user to add this to the server's environment and restart the server:
+user to add this to the MCP server's environment and restart it, or export
+it in the shell that runs playwright-cli:
 
 ```text
 PLAYWRIGHT_MCP_EXECUTABLE_PATH=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
@@ -114,8 +140,9 @@ signed-in profile should be the last Chrome window they focused.
 ## Rules
 
 1. Open one tab per site. With Claude in Chrome, the empty tab from
-   `tabs_context_mcp` is your first tab; with Playwright MCP, the tab it
-   connected to.
+   `tabs_context_mcp` is your first tab; with Playwright MCP or
+   playwright-cli, the tab it connected to. Open a new tab rather than
+   navigating away from a tab the user picked.
 2. **Note the current model and setting label** before you change anything,
    and restore it when you're done. The setting sticks across new chats.
 3. Select the role's model and setting, then **read the label back**.
