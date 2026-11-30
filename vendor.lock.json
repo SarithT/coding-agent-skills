@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "4c98769fea0403bf5f22865320b0783e8cae1fd5",
+      "sha": "4bd22b292aa48f37fb5789a36b4575bbc5cedf48",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
@@ -58,7 +58,7 @@
     "googlechrome-modern-web-guidance": {
       "repo": "GoogleChrome/modern-web-guidance",
       "ref": "main",
-      "sha": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       "skills": {
         "modern-web-guidance": "skills/modern-web-guidance"
       }
