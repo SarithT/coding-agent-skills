@@ -5,8 +5,8 @@ Each skill in `skills/vendor/` keeps its upstream license file.
 
 | Skill | Source | Commit | License |
 | --- | --- | --- | --- |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design) | `e4bb5d9` | Apache-2.0 |
-| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator) | `e4bb5d9` | Apache-2.0 |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) | `c82f95b` | Apache-2.0 |
+| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator) | `c82f95b` | Apache-2.0 |
 | `brainstorming` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming) | `22f0b46` | MIT |
 | `diagnosing-superpowers` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers) | `22f0b46` | MIT |
 | `dispatching-parallel-agents` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents) | `22f0b46` | MIT |
@@ -22,8 +22,8 @@ Each skill in `skills/vendor/` keeps its upstream license file.
 | `verification-before-completion` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) | `22f0b46` | MIT |
 | `writing-plans` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans) | `22f0b46` | MIT |
 | `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills) | `22f0b46` | MIT |
-| `uv` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/855418fb9ebfada49a8345a5c3ada9db2cdc2419/plugins/astral/skills/uv) | `855418f` | MIT OR Apache-2.0 |
-| `code-simplification` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-simplification) | `e997ac5` | MIT |
-| `context7-cli` | [upstash/context7](https://github.com/upstash/context7/tree/4bd22b292aa48f37fb5789a36b4575bbc5cedf48/skills/context7-cli) | `4bd22b2` | MIT |
+| `uv` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/uv) | `5909ea5` | MIT OR Apache-2.0 |
+| `code-simplification` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-simplification) | `57d90c8` | MIT |
+| `context7-cli` | [upstash/context7](https://github.com/upstash/context7/tree/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/skills/context7-cli) | `1a77754` | MIT |
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance) | `9eb7c28` | Apache-2.0 |
-| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli) | `dc5f4d5` | Apache-2.0 |
+| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2/skills/playwright-cli) | `bca79d3` | Apache-2.0 |
