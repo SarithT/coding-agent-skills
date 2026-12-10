@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "1a77754d9e40ecf82849bd55bd5917dc2116cf1c",
+      "sha": "02e1bc114027159b90cdc106daf17b17babe87fc",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
@@ -58,7 +58,7 @@
     "googlechrome-modern-web-guidance": {
       "repo": "GoogleChrome/modern-web-guidance",
       "ref": "main",
-      "sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "sha": "583b65a74d801452949eee62242c1e432b804b1e",
       "skills": {
         "modern-web-guidance": "skills/modern-web-guidance"
       }
@@ -66,7 +66,7 @@
     "microsoft-playwright-cli": {
       "repo": "microsoft/playwright-cli",
       "ref": "main",
-      "sha": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+      "sha": "9baf0b19667cb368f5703707711b4c73a9203b85",
       "skills": {
         "playwright-cli": "skills/playwright-cli"
       }

@@ -24,6 +24,6 @@ Each skill in `skills/vendor/` keeps its upstream license file.
 | `writing-skills` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills) | `22f0b46` | MIT |
 | `uv` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/5909ea5a409ca1c5cd089c5129fcd0c3467cf67f/plugins/astral/skills/uv) | `5909ea5` | MIT OR Apache-2.0 |
 | `code-simplification` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-simplification) | `57d90c8` | MIT |
-| `context7-cli` | [upstash/context7](https://github.com/upstash/context7/tree/1a77754d9e40ecf82849bd55bd5917dc2116cf1c/skills/context7-cli) | `1a77754` | MIT |
-| `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/skills/modern-web-guidance) | `9eb7c28` | Apache-2.0 |
-| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2/skills/playwright-cli) | `bca79d3` | Apache-2.0 |
+| `context7-cli` | [upstash/context7](https://github.com/upstash/context7/tree/02e1bc114027159b90cdc106daf17b17babe87fc/skills/context7-cli) | `02e1bc1` | MIT |
+| `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance/tree/583b65a74d801452949eee62242c1e432b804b1e/skills/modern-web-guidance) | `583b65a` | Apache-2.0 |
+| `playwright-cli` | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/9baf0b19667cb368f5703707711b4c73a9203b85/skills/playwright-cli) | `9baf0b1` | Apache-2.0 |
