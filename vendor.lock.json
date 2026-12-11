@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "02e1bc114027159b90cdc106daf17b17babe87fc",
+      "sha": "bd79dd99ee929d0dacd0265d69255c8955529b11",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
@@ -66,7 +66,7 @@
     "microsoft-playwright-cli": {
       "repo": "microsoft/playwright-cli",
       "ref": "main",
-      "sha": "9baf0b19667cb368f5703707711b4c73a9203b85",
+      "sha": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
       "skills": {
         "playwright-cli": "skills/playwright-cli"
       }
