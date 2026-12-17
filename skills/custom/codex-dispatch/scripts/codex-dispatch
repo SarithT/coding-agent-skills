@@ -55,7 +55,6 @@ if [ -n "${CODEX_DISPATCH_ADD_DIRS:-}" ]; then
 fi
 
 if [ -n "$readonly" ]; then
-  [ -z "$resume" ] || die "--read-only sessions are never resumed"
   [ ${#extra_dirs[@]} -eq 0 ] || die "--add-dir and CODEX_DISPATCH_ADD_DIRS can't be used with --read-only"
 elif [ ${#extra_dirs[@]} -gt 0 ]; then
   for d in "${extra_dirs[@]}"; do [ -d "$d" ] || die "--add-dir is not a directory: $d"; done

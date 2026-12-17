@@ -56,16 +56,17 @@ Independent runs, such as two reviews of the same diff, can go out in parallel.
 |---|---|
 | Default | Write in `--repo` and `/tmp`, with network access. Approval requests go to Codex auto-review (`--approve-for-me`) instead of failing. |
 | `--add-dir <dir>` | Also write in `<dir>`. Repeatable. `CODEX_DISPATCH_ADD_DIRS` (colon-separated) adds directories for every run, such as toolchain caches or a report directory outside the repo. |
-| `--read-only` | Read only, so it can't run anything that writes. For design and plan reviews. These sessions are never resumed. |
+| `--read-only` | Read only, so it can't run anything that writes. For design and plan reviews. These sessions can be resumed, and must be resumed with `--read-only` again. |
 
 Anything outside the sandbox, such as a container daemon or a database,
 depends on the local Codex configuration and its rules, not on this script.
 
 ## Model and effort
 
-- **Pass `--model` and `--effort` on every call, including resumes.** A resumed
-  session doesn't keep them. Without them it falls back to Codex's configured
-  default and only prints a warning.
+- **Pass `--model` and `--effort` on every call, including resumes.** Current
+  Codex CLIs keep a session's model and effort on resume, but passing them
+  keeps every run explicit, and older CLIs fell back to the configured default
+  on resume.
 - **Use the project's choice.** Take the model and effort for each role from
   the project's instructions.
 - **If the project names none,** use the `model` and `model_reasoning_effort`
@@ -82,6 +83,10 @@ depends on the local Codex configuration and its rules, not on this script.
 - **Resume with `--resume <session-id>`.** Never use `codex exec resume --last`:
   implementer and reviewer sessions interleave, so "last" is usually the wrong
   one. The script stops a resume that comes back with a different session.
+- **Resume a session in the same mode it started in.** The flags of each call
+  set the sandbox, not the session. A resume without `--read-only` makes a
+  read-only session writable, and a writable session resumed outside this
+  script, with no sandbox flag, silently becomes read-only.
 - **The fix prompt contains:**
   - the open findings, verbatim;
   - the tests to re-run;
