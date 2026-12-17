@@ -12,7 +12,7 @@
     "superpowers": {
       "repo": "obra/superpowers",
       "ref": "main",
-      "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "skills": {
         "brainstorming": "skills/brainstorming",
         "diagnosing-superpowers": "skills/diagnosing-superpowers",
@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "02e1bc114027159b90cdc106daf17b17babe87fc",
+      "sha": "eeccf1bb2e0707ab9bc101eee1c69b6fb85cd30e",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
@@ -58,7 +58,7 @@
     "googlechrome-modern-web-guidance": {
       "repo": "GoogleChrome/modern-web-guidance",
       "ref": "main",
-      "sha": "583b65a74d801452949eee62242c1e432b804b1e",
+      "sha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "skills": {
         "modern-web-guidance": "skills/modern-web-guidance"
       }
@@ -66,7 +66,7 @@
     "microsoft-playwright-cli": {
       "repo": "microsoft/playwright-cli",
       "ref": "main",
-      "sha": "9baf0b19667cb368f5703707711b4c73a9203b85",
+      "sha": "d959ce0253a77c2d3762a7d723991c27b42911b4",
       "skills": {
         "playwright-cli": "skills/playwright-cli"
       }
