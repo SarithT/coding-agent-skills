@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "c06841ef69327d3007203e249266ce7597d96f79",
+      "sha": "45f3232c272710e2b08d75e4686464f4f2e6a031",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
