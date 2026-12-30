@@ -42,7 +42,7 @@
     "addyosmani-agent-skills": {
       "repo": "addyosmani/agent-skills",
       "ref": "main",
-      "sha": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "sha": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
       "skills": {
         "code-simplification": "skills/code-simplification"
       }
@@ -50,7 +50,7 @@
     "context7": {
       "repo": "upstash/context7",
       "ref": "master",
-      "sha": "3925157a3b3e931f5e8fc8538d2c6ba73568f2b8",
+      "sha": "69838ce7a8023cc72c07cfdaba2e37d7923e6b9b",
       "skills": {
         "context7-cli": "skills/context7-cli"
       }
@@ -66,7 +66,7 @@
     "microsoft-playwright-cli": {
       "repo": "microsoft/playwright-cli",
       "ref": "main",
-      "sha": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "sha": "030f1f2d2e9462631507ec8a4957d79d5f9ae5c5",
       "skills": {
         "playwright-cli": "skills/playwright-cli"
       }
